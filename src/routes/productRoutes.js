@@ -8,7 +8,7 @@ const router = express.Router();
 const { 
          sendProducts,sendProductById,createProduct
 
-      }   = require('../controller//productController')
+      }   = require('../controller/productController')
 
 
 

@@ -95,7 +95,6 @@ async function createProduct(req,res){
 } 
 
 
-
 async function deleteProduct(req,res){ 
      const {id}  = req.params.id;           
 
@@ -124,9 +123,6 @@ async function deleteProduct(req,res){
 }
 
 
-
-
-
 async function updateProduct(req,res){
            try{ 
              let updateProduct = await Product.findByIdAndUpdate(
@@ -149,7 +145,7 @@ async function updateProduct(req,res){
                         success:true,
                         message:'Product updated successfully',
                         data:updateProduct       
-                   })
+                   })  
 
 
            }catch(e){ 
@@ -175,6 +171,6 @@ async function updateProduct(req,res){
 
 module.exports = { 
          sendProducts,sendProductById,createProduct,
-         deleteProduct
+         deleteProduct,updateProduct
         
         }

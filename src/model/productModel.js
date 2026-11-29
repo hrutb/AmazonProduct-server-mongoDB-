@@ -19,17 +19,17 @@ const mongoose = require('mongoose');
             
              
             category:{ 
+                     type:String,
                      required:true,
                      trim:true,
-                     type:String,
                      minlength:[5,'Product category must be of at least 4 character'],
                      maxlength:[40,'Product category must be of at most 20 character']
                 },
 
             image:{ 
+                     type:String,
                      required:true,
                      trim:true,
-                     type:String
                   },
                   
                },
