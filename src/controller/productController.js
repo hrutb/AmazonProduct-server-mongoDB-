@@ -160,7 +160,7 @@ async function updateProduct(req,res){
 
               res.status(500).json({ 
                   success:false,
-                  message:'Internal server Error', 
+                  message:'Internal server Error', a
                 })   
            }
 }
