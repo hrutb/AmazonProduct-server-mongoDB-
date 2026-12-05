@@ -3,7 +3,7 @@ const mongoose = require('mongoose')
 const connectDB = async ()=>{ 
     
         try{ 
-             await mongoose.connect('mongodb+srv://hrutwikbaraskar_db_user:lA4udnEJQBj8iMa0@cluster0.ebydb2f.mongodb.net/products');
+             await mongoose.connect('mongodb+srv://hrutwikbaraskar_db_user:yflMHBIMl9Dj4R74@cluster0.zor0khv.mongodb.net/');
              console.log('MongoDB Connected');
         
         }catch(err){
