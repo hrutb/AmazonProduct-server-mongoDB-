@@ -1,77 +1,87 @@
-const mongoose = require('mongoose'); 
 
+const mongoose = require('mongoose');
 
- const productSchema= new mongoose.Schema({
-                 
-             product_name:{ 
-                  required:true,
-                  trim:true,
-                  type:String,
-                  minlength:[5,'Product category must be of at least 4 character'],
-                  maxlength:[40,'Product category must be of at most 20 character']  
-                },
-                
-            discounted_price:{ 
-                required:true,
-                trim:true,
-                type:Number,
-             },
-            
-             
-            category:{ 
-                     type:String,
-                     required:true,
-                     trim:true,
-                     minlength:[5,'Product category must be of at least 4 character'],
-                     maxlength:[40,'Product category must be of at most 20 character']
-                },
+const productSchema = new mongoose.Schema({
 
-            image:{ 
-                     type:Array,
-                     required:true,
-                     trim:true,
-                  },
-               description:{ 
-                    type:String , 
-                    required:true ,
-                    trim:true 
-               }  ,
-               retail_price:{ 
-                  type:Number ,
-                  required:true
+    uniq_id: {
+        type: String,
+        required: true,
+        unique: true
+    },
 
-               } ,
-               overall_rating:{ 
-                   type:Number | String,
-                   required:true, 
+    crawl_timestamp: {
+        type: String
+    },
 
-               } ,
-               is_FK_Advantage_product:{ 
-                   type:Boolean
-               },
-               product_rating:{ 
-                   type:String
-               },
-                brand:{ 
-                   type:String ,
-                   maxlength:[2,"Minimum  2 characters required"]                 
-               } ,
-               product_specifications:[ 
-                   { 
-                      key:String,
-                      value:String
-                   }
-               ]
-               },
+    product_url: {
+        type: String
+    },
 
+    product_name: {
+        type: String,
+        required: true,
+        trim: true
+    },
 
-                  { 
-                    timestamps:true
-                 }) 
+    product_category_tree: {
+        type: [String],
+        default: []
+    },
 
- module.exports =mongoose.model('Products', productSchema);
+    pid: {
+        type: String
+    },
 
+    retail_price: {
+        type: Number,
+        default: 0
+    },
 
+    discounted_price: {
+        type: Number,
+        default: 0
+    },
+
+    image: {
+        type: [String],
+        default: []
+    },
+
+    is_FK_Advantage_product: {
+        type: Boolean,
+        default: false
+    },
+
+    description: {
+        type: String,
+        default: ''
+    },
+
+    product_rating: {
+        type: String,
+        default: 'No rating available'
+    },
+
+    overall_rating: {
+        type: String,
+        default: 'No rating available'
+    },
+
+    brand: {
+        type: String,
+        trim: true
+    },
+
+    product_specifications: {
+        type: String,
+        default: ''
+    }
+
+}, {
+    timestamps: true
+});
+
+module.exports = mongoose.model('Products', productSchema);
 
 
 
